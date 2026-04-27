@@ -1,0 +1,371 @@
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#D4A017;--gl:#F0C040;--gd:#8B6914;--bk:#0A0A0A;--bk2:#111;--bk3:#1A1A1A;--wh:#F5F3EE;--gr:#666}
+body{background:var(--bk);color:var(--wh);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+#canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.5}
+#cglow{position:fixed;width:320px;height:320px;background:radial-gradient(circle,rgba(212,160,23,0.08) 0%,transparent 70%);border-radius:50%;pointer-events:none;z-index:1;transform:translate(-50%,-50%);transition:opacity .3s}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 3rem;background:rgba(10,10,10,0.75);backdrop-filter:blur(16px);border-bottom:.5px solid rgba(212,160,23,.12)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;letter-spacing:.18em;color:var(--gold);position:relative;cursor:default}
+.logo::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:.5px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.logo:hover::after{transform:scaleX(1)}
+nav ul{display:flex;gap:2.5rem;list-style:none}
+nav ul a{color:var(--gr);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:color .3s;position:relative}
+nav ul a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:.5px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav ul a:hover{color:var(--gold)}
+nav ul a:hover::after{transform:scaleX(1)}
+.nav-btn{background:var(--gold);color:var(--bk);padding:.55rem 1.5rem;border:none;cursor:pointer;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;transition:all .3s}
+.nav-btn:hover{background:var(--gl);transform:translateY(-1px)}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;position:relative;z-index:2}
+.htag{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gd);padding:.38rem 1.3rem;border:.5px solid rgba(212,160,23,.3);border-radius:100px;display:inline-block;margin-bottom:2.2rem;opacity:0;animation:fadeUp .7s .3s ease forwards}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,11vw,9rem);font-weight:300;line-height:.92;letter-spacing:-.02em;margin-bottom:1.8rem}
+.hero h1 .line{overflow:hidden;display:block}
+.hero h1 .inner{display:block;opacity:0;transform:translateY(100%);animation:slideUp .9s ease forwards}
+.d1{animation-delay:.5s}.d2{animation-delay:.7s}.d3{animation-delay:.9s}
+.gw{color:var(--gold)}
+.hero p{font-size:.95rem;color:var(--gr);max-width:420px;line-height:1.85;margin-bottom:3rem;font-weight:300;opacity:0;animation:fadeUp .7s 1.1s ease forwards}
+.btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp .7s 1.3s ease forwards}
+.btn-p{background:var(--gold);color:var(--bk);padding:.9rem 2.4rem;border:none;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;cursor:pointer;transition:all .35s;position:relative;overflow:hidden}
+.btn-p::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:rgba(255,255,255,.15);transition:left .4s}
+.btn-p:hover::before{left:100%}
+.btn-p:hover{transform:translateY(-3px)}
+.btn-s{background:transparent;color:var(--wh);padding:.9rem 2.4rem;border:.5px solid rgba(245,243,238,.25);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.btn-s:hover{border-color:var(--gold);color:var(--gold)}
+.scrl{position:absolute;bottom:2.5rem;display:flex;flex-direction:column;align-items:center;gap:.6rem;opacity:0;animation:fadeUp .7s 1.5s ease forwards}
+.scrl span{font-size:.62rem;letter-spacing:.22em;color:var(--gr);text-transform:uppercase}
+.scrl-line{width:.5px;height:0;background:var(--gold);animation:growLine 1.5s 2s ease forwards}
+
+.mq{padding:1.4rem 0;overflow:hidden;border-top:.5px solid rgba(212,160,23,.1);border-bottom:.5px solid rgba(212,160,23,.1);background:var(--bk2);position:relative;z-index:2}
+.mq-track{display:flex;gap:3rem;white-space:nowrap;animation:marquee 20s linear infinite}
+.mq-track span{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gd);flex-shrink:0}
+.mq-track .dot{color:var(--gold);font-size:.9rem}
+
+.products{padding:7rem 3rem;max-width:1200px;margin:0 auto;position:relative;z-index:2}
+.sec-lbl{font-size:.64rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:300;margin-top:.5rem}
+.sec-hd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4rem;flex-wrap:wrap;gap:1rem}
+.view-all{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gd);text-decoration:none;border-bottom:.5px solid var(--gd);padding-bottom:.1rem;transition:color .3s}
+.view-all:hover{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5px;background:rgba(212,160,23,.08)}
+.card{background:var(--bk2);padding:2.5rem 2rem;cursor:pointer;transition:background .3s;position:relative;overflow:hidden;opacity:0;transform:translateY(30px)}
+.card.visible{animation:cardIn .7s ease forwards}
+.card:hover{background:var(--bk3)}
+.card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:translateX(-100%);transition:transform .6s}
+.card:hover::before{transform:translateX(0)}
+.icon{width:52px;height:52px;border:.5px solid rgba(212,160,23,.25);display:flex;align-items:center;justify-content:center;margin-bottom:2rem;font-size:1.3rem;position:relative;transition:border-color .4s,transform .4s}
+.icon::after{content:'';position:absolute;inset:-4px;border:.5px solid rgba(212,160,23,0);transition:all .4s}
+.card:hover .icon{border-color:var(--gold);transform:rotate(45deg)}
+.card:hover .icon::after{border-color:rgba(212,160,23,.3);inset:-8px}
+.pcat{font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gd);margin-bottom:.7rem}
+.pname{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;margin-bottom:.7rem;line-height:1.2}
+.pdesc{font-size:.83rem;color:var(--gr);line-height:1.75;margin-bottom:1.5rem}
+.price{font-size:1.05rem;color:var(--gold);font-weight:500}
+.price span{font-size:.73rem;color:var(--gr);margin-left:.3rem;font-weight:300}
+
+.stats{padding:5rem 3rem;background:var(--bk2);border-top:.5px solid rgba(212,160,23,.1);position:relative;z-index:2}
+.stats-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:3rem;text-align:center}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:300;color:var(--gold);line-height:1;margin-bottom:.5rem}
+.stat-lbl{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gr)}
+
+.features{padding:6rem 3rem;position:relative;overflow:hidden;z-index:2;border-top:.5px solid rgba(212,160,23,.08)}
+.feat-bg{position:absolute;right:-200px;top:50%;transform:translateY(-50%);width:600px;height:600px;border-radius:50%;border:.5px solid rgba(212,160,23,.06);pointer-events:none}
+.feat-bg2{position:absolute;right:-150px;top:50%;transform:translateY(-50%);width:400px;height:400px;border-radius:50%;border:.5px solid rgba(212,160,23,.08);pointer-events:none}
+.feats-inner{max-width:1100px;margin:0 auto}
+.feats-list{display:flex;flex-direction:column;gap:0;max-width:600px}
+.feat{padding:2rem 0;border-bottom:.5px solid rgba(212,160,23,.1);display:flex;gap:2rem;align-items:flex-start;opacity:0;transform:translateX(-20px);transition:all .6s}
+.feat.visible{opacity:1;transform:translateX(0)}
+.fn{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:rgba(212,160,23,.18);flex-shrink:0;min-width:2.5rem;line-height:1}
+.ft h3{font-size:.92rem;font-weight:500;margin-bottom:.35rem;letter-spacing:.04em}
+.ft p{font-size:.81rem;color:var(--gr);line-height:1.72}
+
+/* ── INSTAGRAM SECTION ── */
+.insta-section{padding:6rem 3rem;background:var(--bk2);border-top:.5px solid rgba(212,160,23,.1);position:relative;z-index:2;text-align:center}
+.insta-section .sec-lbl{margin-bottom:.5rem}
+.insta-section .sec-title{margin-bottom:.5rem}
+.insta-sub{font-size:.85rem;color:var(--gr);margin-bottom:3rem}
+.insta-handle{color:var(--gold);font-weight:500}
+.insta-link{
+  display:inline-flex;align-items:center;gap:1rem;
+  padding:1.2rem 2.5rem;
+  border:.5px solid rgba(212,160,23,.3);
+  text-decoration:none;color:var(--wh);
+  transition:all .4s;position:relative;overflow:hidden;
+  margin-bottom:3rem;
+}
+.insta-link::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:rgba(212,160,23,.06);transition:left .4s}
+.insta-link:hover::before{left:0}
+.insta-link:hover{border-color:var(--gold);transform:translateY(-2px)}
+.insta-icon{width:36px;height:36px;flex-shrink:0}
+.insta-text{text-align:left}
+.insta-text strong{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--gold);margin-bottom:.2rem}
+.insta-text span{font-size:.78rem;color:var(--gr);letter-spacing:.05em}
+
+.insta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;max-width:700px;margin:0 auto;background:rgba(212,160,23,.08)}
+.insta-tile{
+  aspect-ratio:1;background:var(--bk3);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.5rem;cursor:pointer;position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.insta-tile::after{content:'';position:absolute;inset:0;background:rgba(212,160,23,.0);transition:background .3s}
+.insta-tile:hover{background:var(--bk)}
+.insta-tile:hover::after{background:rgba(212,160,23,.04)}
+.tile-icon{font-size:1.6rem;opacity:.3;transition:opacity .3s;position:relative;z-index:1}
+.insta-tile:hover .tile-icon{opacity:.7}
+.tile-lbl{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gd);position:relative;z-index:1;transition:color .3s}
+.insta-tile:hover .tile-lbl{color:var(--gold)}
+.tile-border{position:absolute;inset:0;border:.5px solid rgba(212,160,23,0);transition:border-color .3s}
+.insta-tile:hover .tile-border{border-color:rgba(212,160,23,.2)}
+
+.cta{padding:7rem 3rem;text-align:center;position:relative;z-index:2;border-top:.5px solid rgba(212,160,23,.1)}
+.glitch{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,6vw,5.5rem);font-weight:300;position:relative;display:inline-block}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;font-family:'Cormorant Garamond',serif;font-size:inherit;font-weight:inherit}
+.glitch::before{color:var(--gold);animation:glitch1 4s infinite;clip-path:polygon(0 0,100% 0,100% 33%,0 33%)}
+.glitch::after{color:rgba(212,160,23,.3);animation:glitch2 4s infinite;clip-path:polygon(0 66%,100% 66%,100% 100%,0 100%)}
+.cta p{color:var(--gr);font-size:.9rem;margin:1.5rem auto 2.5rem;max-width:400px}
+
+footer{padding:2.5rem 3rem;border-top:.5px solid rgba(212,160,23,.1);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;position:relative;z-index:2;background:var(--bk)}
+.fl{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);letter-spacing:.16em;font-weight:600}
+.fc{font-size:.68rem;color:var(--gr);letter-spacing:.06em}
+.flinks{display:flex;gap:2rem;align-items:center}
+.flinks a{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gr);text-decoration:none;transition:color .3s}
+.flinks a:hover{color:var(--gold)}
+.insta-footer{display:flex;align-items:center;gap:.5rem;color:var(--gr);text-decoration:none;font-size:.68rem;letter-spacing:.08em;transition:color .3s}
+.insta-footer:hover{color:var(--gold)}
+.insta-footer svg{width:14px;height:14px;fill:currentColor}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
+@keyframes growLine{from{height:0}to{height:52px}}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes cardIn{to{opacity:1;transform:translateY(0)}}
+@keyframes glitch1{0%,90%,100%{transform:none;opacity:0}92%{transform:translateX(-4px) skewX(3deg);opacity:.7}94%{transform:translateX(4px) skewX(-3deg);opacity:.5}96%{transform:translateX(-2px);opacity:.6}98%{transform:none;opacity:0}}
+@keyframes glitch2{0%,90%,100%{transform:none;opacity:0}93%{transform:translateX(4px);opacity:.5}95%{transform:translateX(-4px) skewX(-2deg);opacity:.4}97%{transform:none;opacity:0}}
+
+@media(max-width:680px){
+  nav{padding:1rem 1.2rem}
+  nav ul{display:none}
+  .products,.features,.stats,.cta,.insta-section{padding:4rem 1.2rem}
+  .insta-grid{grid-template-columns:repeat(3,1fr)}
+  footer{flex-direction:column;text-align:center}
+  .flinks{justify-content:center}
+}
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<canvas id="canvas"></canvas>
+<div id="cglow"></div>
+
+<nav>
+  <div class="logo">HTACH</div>
+  <ul>
+    <li><a href="#">Products</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <button class="nav-btn">Shop Now</button>
+</nav>
+
+<section class="hero">
+  <div class="htag">Premium Digital Products</div>
+  <h1>
+    <span class="line"><span class="inner d1">Crafted for</span></span>
+    <span class="line"><span class="inner d2 gw">the Bold</span></span>
+    <span class="line"><span class="inner d3">& Ambitious</span></span>
+  </h1>
+  <p>Tools, templates & digital assets built for creators who refuse to settle for ordinary.</p>
+  <div class="btns">
+    <button class="btn-p">Explore Products</button>
+    <button class="btn-s">Learn More</button>
+  </div>
+  <div class="scrl"><span>Scroll</span><div class="scrl-line"></div></div>
+</section>
+
+<div class="mq">
+  <div class="mq-track">
+    <span>Digital Products</span><span class="dot">·</span>
+    <span>Premium Templates</span><span class="dot">·</span>
+    <span>Design Assets</span><span class="dot">·</span>
+    <span>Instant Download</span><span class="dot">·</span>
+    <span>Business Tools</span><span class="dot">·</span>
+    <span>HTACH Studio</span><span class="dot">·</span>
+    <span>Digital Products</span><span class="dot">·</span>
+    <span>Premium Templates</span><span class="dot">·</span>
+    <span>Design Assets</span><span class="dot">·</span>
+    <span>Instant Download</span><span class="dot">·</span>
+    <span>Business Tools</span><span class="dot">·</span>
+    <span>HTACH Studio</span><span class="dot">·</span>
+  </div>
+</div>
+
+<section class="products">
+  <div class="sec-hd">
+    <div><div class="sec-lbl">Our Collection</div><h2 class="sec-title">Featured Products</h2></div>
+    <a href="#" class="view-all">View All →</a>
+  </div>
+  <div class="grid">
+    <div class="card" data-delay="0">
+      <div class="icon">⬡</div>
+      <div class="pcat">UI Kit</div>
+      <div class="pname">Nexus Design System</div>
+      <p class="pdesc">500+ Figma components. Light & dark modes. Production-ready and scalable.</p>
+      <div class="price">$49 <span>one-time</span></div>
+    </div>
+    <div class="card" data-delay="1">
+      <div class="icon">◈</div>
+      <div class="pcat">Templates</div>
+      <div class="pname">Agency Pro Bundle</div>
+      <p class="pdesc">10 conversion-optimized site templates. HTML & Webflow ready.</p>
+      <div class="price">$79 <span>one-time</span></div>
+    </div>
+    <div class="card" data-delay="2">
+      <div class="icon">◉</div>
+      <div class="pcat">Branding</div>
+      <div class="pname">Brand Identity Kit</div>
+      <p class="pdesc">Logo suite, mockups & full style guide. Launch-ready branding.</p>
+      <div class="price">$39 <span>one-time</span></div>
+    </div>
+    <div class="card" data-delay="3">
+      <div class="icon">⬟</div>
+      <div class="pcat">Productivity</div>
+      <div class="pname">Business Notion OS</div>
+      <p class="pdesc">Full operating system in Notion — CRM, tasks, finances in one place.</p>
+      <div class="price">$29 <span>one-time</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stats-inner">
+    <div><div class="stat-num" data-target="1200">0</div><div class="stat-lbl">Happy Customers</div></div>
+    <div><div class="stat-num" data-target="40">0</div><div class="stat-lbl">Digital Products</div></div>
+    <div><div class="stat-num" data-target="98">0</div><div class="stat-lbl">Satisfaction Rate %</div></div>
+    <div><div class="stat-num" data-target="24">0</div><div class="stat-lbl">Instant Delivery hrs</div></div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feat-bg"></div><div class="feat-bg2"></div>
+  <div class="feats-inner">
+    <div class="sec-lbl">Why HTACH</div>
+    <h2 class="sec-title" style="margin-bottom:3rem">Built different</h2>
+    <div class="feats-list">
+      <div class="feat"><div class="fn">01</div><div class="ft"><h3>Instant delivery</h3><p>Download your purchase immediately. No waiting, no friction — just results.</p></div></div>
+      <div class="feat"><div class="fn">02</div><div class="ft"><h3>Premium craftsmanship</h3><p>Every product is tested against real-world workflows before it ships.</p></div></div>
+      <div class="feat"><div class="fn">03</div><div class="ft"><h3>Lifetime access</h3><p>Buy once, own forever. All future updates are included at no extra cost.</p></div></div>
+      <div class="feat"><div class="fn">04</div><div class="ft"><h3>SEO optimized</h3><p>Every template is engineered to rank — visibility is part of the product.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM SECTION -->
+<section class="insta-section">
+  <div class="sec-lbl">Follow Us</div>
+  <h2 class="sec-title">Stay Connected</h2>
+  <p class="insta-sub">Follow our journey on Instagram <span class="insta-handle">@bookish.whisper07</span></p>
+
+  <a href="https://www.instagram.com/bookish.whisper07?igsh=anlpNjIwOHQ2aXdt" target="_blank" rel="noopener" class="insta-link">
+    <svg class="insta-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="20" height="20" rx="5.5" stroke="#D4A017" stroke-width="1"/>
+      <circle cx="12" cy="12" r="4.5" stroke="#D4A017" stroke-width="1"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="#D4A017"/>
+    </svg>
+    <div class="insta-text">
+      <strong>@bookish.whisper07</strong>
+      <span>Follow on Instagram</span>
+    </div>
+    <svg style="width:16px;height:16px;opacity:.4;margin-left:.5rem" viewBox="0 0 24 24" fill="none" stroke="#D4A017" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+  </a>
+
+  <div class="insta-grid">
+    <div class="insta-tile" onclick="window.open('https://www.instagram.com/bookish.whisper07?igsh=anlpNjIwOHQ2aXdt','_blank')">
+      <div class="tile-border"></div>
+      <div class="tile-icon">◈</div>
+      <div class="tile-lbl">Latest post</div>
+    </div>
+    <div class="insta-tile" onclick="window.open('https://www.instagram.com/bookish.whisper07?igsh=anlpNjIwOHQ2aXdt','_blank')">
+      <div class="tile-border"></div>
+      <div class="tile-icon">⬡</div>
+      <div class="tile-lbl">Reels</div>
+    </div>
+    <div class="insta-tile" onclick="window.open('https://www.instagram.com/bookish.whisper07?igsh=anlpNjIwOHQ2aXdt','_blank')">
+      <div class="tile-border"></div>
+      <div class="tile-icon">◉</div>
+      <div class="tile-lbl">Stories</div>
+    </div>
+    <div class="insta-tile" onclick="window.open('https://www.instagram.com/bookish.whisper07?igsh=anlpNjIwOHQ2aXdt','_blank')">
+      <div class="tile-border"></div>
+      <div class="tile-icon">⬟</div>
+      <div class="tile-lbl">Products</div>
+    </div>
+    <div class="insta-tile" onclick="window.open('https://www.instagram.com/bookish.whisper07?igsh=anlpNjIwOHQ2aXdt','_blank')">
+      <div class="tile-border"></div>
+      <div class="tile-icon">◫</div>
+      <div class="tile-lbl">Behind scenes</div>
+    </div>
+    <div class="insta-tile" onclick="window.open('https://www.instagram.com/bookish.whisper07?igsh=anlpNjIwOHQ2aXdt','_blank')">
+      <div class="tile-border"></div>
+      <div class="tile-icon">⬙</div>
+      <div class="tile-lbl">Community</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2 class="glitch" data-text="Ready to Elevate?">Ready to Elevate?</h2>
+  <p>Join 1,200+ creators and businesses already using HTACH products to grow.</p>
+  <button class="btn-p">Browse All Products</button>
+</section>
+
+<footer>
+  <div class="fl">HTACH</div>
+  <div class="fc">© 2025 HTACH. All rights reserved.</div>
+  <div class="flinks">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+    <a href="https://www.instagram.com/bookish.whisper07?igsh=anlpNjIwOHQ2aXdt" target="_blank" class="insta-footer">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5.5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      Instagram
+    </a>
+  </div>
+</footer>
+
+<script>
+const canvas=document.getElementById('canvas');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+resize();window.addEventListener('resize',resize);
+function Particle(){this.x=Math.random()*W;this.y=Math.random()*H;this.vx=(Math.random()-.5)*.3;this.vy=(Math.random()-.5)*.3;this.r=Math.random()*1.5+.5;this.a=Math.random()}
+for(let i=0;i<80;i++)particles.push(new Particle());
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(212,160,23,${p.a*.4})`;ctx.fill()});
+  particles.forEach((a,i)=>{particles.slice(i+1).forEach(b=>{const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(212,160,23,${.06*(1-d/120)})`;ctx.lineWidth=.5;ctx.stroke()}})});
+  requestAnimationFrame(draw);
+}
+draw();
+
+const glow=document.getElementById('cglow');
+document.addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const el=e.target;const delay=(el.dataset.delay||0)*120;setTimeout(()=>el.classList.add('visible'),delay)}})},{threshold:.15});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+document.querySelectorAll('.feat').forEach(f=>io.observe(f));
+
+let counted=false;
+const statsObs=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting&&!counted){
+    counted=true;
+    document.querySelectorAll('.stat-num').forEach(el=>{
+      const target=+el.dataset.target;let cur=0;
+      const step=Math.ceil(target/60);
+      const t=setInterval(()=>{cur=Math.min(cur+step,target);el.textContent=cur.toLocaleString();if(cur>=target)clearInterval(t)},25);
+    });
+  }
+},{threshold:.4});
+const st=document.querySelector('.stats');
+if(st)statsObs.observe(st);
+</script>
